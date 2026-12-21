@@ -16,8 +16,10 @@ FROM (
 );
 
 -- 1b. Monthly cohort retention (saved as a view for the dashboard)
--- Result: month-1 retention is about 0.4-0.6% across cohorts.
--- Caveat: data ends Aug 2018, so m3/m6 for 2018 cohorts are incomplete, not true churn.
+-- Result: month-1 retention is only 0.2-0.7% across 2017-2018 cohorts.
+-- m3 and m6 stay at a similar 0.1-0.4%: retention never builds up; the few repeat buyers return occasionally.
+-- Caveats: 2016 cohorts are tiny (1-262 customers), so analysis starts Jan 2017.
+-- Data ends Aug 2018, so m3 (Jun 2018+) and m6 (Mar 2018+) are incomplete, not true churn.
 CREATE OR REPLACE VIEW olist.v_q1_cohorts AS
 WITH orders_c AS (
   SELECT c.customer_unique_id,
